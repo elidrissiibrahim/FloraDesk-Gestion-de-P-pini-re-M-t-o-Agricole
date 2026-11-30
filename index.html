@@ -4,39 +4,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>FloraDesk</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 
-<body>
-    <header class="flex justify-between items-center bg-[#A8CA7E]">
+<body class="bg-[#F6F7F2]">
+    <header class="flex justify-between items-center bg-[#166534]">
         <div class="flex items-center gap-2 h-[50px] p-[5px] ml-[10px]">
            <img class="h-[40px] w-[40px]" src="assets/icones/plante.png" alt="">
         <p class="text-[#F6F7F2] font-extrabold">FloraDesk</p> 
         </div>
         <div class="mr-[20px]">
-            <button class="rounded-lg h-[40px] w-[150px] bg-white">Ajouter</button>
+            <button class="rounded-lg h-[40px] w-[150px] bg-white hover:bg-[#FEFCE8]">Ajouter</button>
         </div>
-        
     </header>
 
-    <main class="bg-[#F6F7F2] h-[600px]">
-        <section class="flex gap-4 p-[20px]">
-            <div class="h-[300px] w-[55%] bg-black">
-                <h2 class="text-white font-extrabold">Dashboard</h2>
-            </div>
-            <div class="h-[300px] w-[45%] bg-black">
-                <h2 class="text-white font-extrabold">metio</h2>
-            </div>
-        </section>
-        <section class="flex justify-around items-center p-[10px]">
+    <main>
+        <section class="flex justify-around items-center p-[10px] rounded-2xl bg-white mr-[40px] ml-[40px] mt-[10px] border border-gray-300">
             <div class="flex items-center gap-2 ">
                  <p class="">total : 4 </p>
                 <img class="w-[20px] h-[20px]" src="./assets/icones/plante.png" alt="">
             </div>
             <div>
                 <label for="filtre">Chercher :</label>
-                <input class="border h-[40px] rounded-lg " id="filtre" type="text">
+                <input class="border h-[40px] rounded-lg " id="filtre" type="text" placeholder="Chercher des Plants">
             </div>
             <div class="flex items-center gap-2 whitespace-nowrap">
                 <label for="trie" class="text-sm font-medium">Trier par :</label>
@@ -49,11 +40,40 @@
         </select>
     </div>
     <div>
-        <button class="border h-[40px] w-[130px] rounded-lg">reinitialiser</button>
+        <button class="border h-[40px] w-[130px] rounded-lg bg-[#166534] text-white hover:bg-[#22C55E]">↻ Réinitialiser</button>
     </div>
 </section>
-<section id="les cartes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mx-4 md:mx-[50px] rounded-xl bg-[#9CCC65] p-5">
-    <article class="flex flex-col items-center bg-white rounded-xl p-4">
+<section id="les-cartes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mx-4 md:mx-[50px] rounded-xl p-5">
+    <article class="flex flex-col items-center bg-white rounded-xl p-4 border border-gray-300 hover:shadow-xl">
+
+    <img class="w-full h-[160px] rounded-lg" src="assets/image/image.jpg" alt="Menthe Verte">
+
+    <h2 class="font-extrabold text-lg mt-3">
+        Menthe Verte
+    </h2>
+
+    <div class="flex justify-between items-center w-full mt-3 text-sm">
+        <p>
+            Quantity : 46
+        </p>
+
+        <p class="font-bold text-[#689F38]">
+            35 DH
+        </p>
+    </div>
+</article>
+<article class="flex flex-col items-center bg-white rounded-xl p-4 border border-gray-300 hover:shadow-xl">
+
+    <img class="w-full h-[160px] object-cover rounded-lg" src="assets/image/image.jpg" alt="Menthe Verte">
+
+    <h2 class="font-extrabold text-lg mt-3"> Menthe Verte </h2>
+
+    <div class="flex justify-between items-center w-full mt-3 text-sm">
+        <p>Quantity : 46 </p>
+        <p class="font-bold text-[#689F38]"> 35 DH </p>
+    </div>
+</article>
+<article class="flex flex-col items-center bg-white rounded-xl p-4 border border-gray-300 hover:shadow-xl">
 
     <img
         class="w-full h-[160px] object-cover rounded-lg"
@@ -75,51 +95,7 @@
         </p>
     </div>
 </article>
-<article class="flex flex-col items-center bg-white rounded-xl p-4">
-
-    <img
-        class="w-full h-[160px] object-cover rounded-lg"
-        src="assets/image/image.jpg"
-        alt="Menthe Verte"
-    >
-
-    <h2 class="font-extrabold text-lg mt-3">
-        Menthe Verte
-    </h2>
-
-    <div class="flex justify-between items-center w-full mt-3 text-sm">
-        <p>
-            Quantity : 46
-        </p>
-
-        <p class="font-bold text-[#689F38]">
-            35 DH
-        </p>
-    </div>
-</article>
-<article class="flex flex-col items-center bg-white rounded-xl p-4">
-
-    <img
-        class="w-full h-[160px] object-cover rounded-lg"
-        src="assets/image/image.jpg"
-        alt="Menthe Verte"
-    >
-
-    <h2 class="font-extrabold text-lg mt-3">
-        Menthe Verte
-    </h2>
-
-    <div class="flex justify-between items-center w-full mt-3 text-sm">
-        <p>
-            Quantity : 46
-        </p>
-
-        <p class="font-bold text-[#689F38]">
-            35 DH
-        </p>
-    </div>
-</article>
-<article class="flex flex-col items-center bg-white rounded-xl p-4">
+<article class="flex flex-col items-center bg-white rounded-xl p-4 border border-gray-300 hover:shadow-xl">
 
     <img
         class="w-full h-[160px] object-cover rounded-lg"
@@ -142,9 +118,10 @@
     </div>
 </article>
         </section>
-
     </main>
+
+   <script src="script.js"></script> 
 </body>
-<script src="script.js"></script>
+
 
 </html>
