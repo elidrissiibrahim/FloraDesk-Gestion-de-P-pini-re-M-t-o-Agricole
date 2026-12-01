@@ -11,18 +11,19 @@
 <body class="bg-[#F6F7F2]">
     <header class="flex justify-between items-center bg-[#166534]">
         <div class="flex items-center gap-2 h-[50px] p-[5px] ml-[10px]">
-           <img class="h-[40px] w-[40px]" src="assets/icones/plante.png" alt="">
-        <p class="text-[#F6F7F2] font-extrabold">FloraDesk</p> 
+            <img class="h-[40px] w-[40px]" src="assets/icones/plante.png" alt="">
+            <p class="text-[#F6F7F2] font-extrabold">FloraDesk</p>
         </div>
         <div class="mr-[20px]">
-            <button class="rounded-lg h-[40px] w-[150px] bg-white hover:bg-[#FEFCE8]">Ajouter</button>
+            <button id="ajouter" class="rounded-lg h-[40px] w-[150px] bg-white hover:bg-[#FEFCE8]">Ajouter</button>
         </div>
     </header>
 
     <main>
-        <section class="flex justify-around items-center p-[10px] rounded-2xl bg-white mr-[40px] ml-[40px] mt-[10px] border border-gray-300">
+        <section
+            class="flex justify-around items-center p-[10px] rounded-2xl bg-white mr-[40px] ml-[40px] mt-[10px] border border-gray-300">
             <div class="flex items-center gap-2 ">
-                 <p class="">total : 4 </p>
+                <p class="">total : 4 </p>
                 <img class="w-[20px] h-[20px]" src="./assets/icones/plante.png" alt="">
             </div>
             <div>
@@ -31,97 +32,153 @@
             </div>
             <div class="flex items-center gap-2 whitespace-nowrap">
                 <label for="trie" class="text-sm font-medium">Trier par :</label>
-        <select
-            class="border border-black rounded-lg h-[40px] w-[160px] md:w-[180p] "name="trie" id="trie">
-            <option value="tous">Tous</option>
-            <option value="nom">Nom</option>
-            <option value="prix">Prix</option>
-            <option value="quantite">Quantité</option>
-        </select>
-    </div>
-    <div>
-        <button class="border h-[40px] w-[130px] rounded-lg bg-[#166534] text-white hover:bg-[#22C55E]">↻ Réinitialiser</button>
-    </div>
-</section>
-<section id="les-cartes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mx-4 md:mx-[50px] rounded-xl p-5">
-    <article class="flex flex-col items-center bg-white rounded-xl p-4 border border-gray-300 hover:shadow-xl">
-
-    <img class="w-full h-[160px] rounded-lg" src="assets/image/image.jpg" alt="Menthe Verte">
-
-    <h2 class="font-extrabold text-lg mt-3">
-        Menthe Verte
-    </h2>
-
-    <div class="flex justify-between items-center w-full mt-3 text-sm">
-        <p>
-            Quantity : 46
-        </p>
-
-        <p class="font-bold text-[#689F38]">
-            35 DH
-        </p>
-    </div>
-</article>
-<article class="flex flex-col items-center bg-white rounded-xl p-4 border border-gray-300 hover:shadow-xl">
-
-    <img class="w-full h-[160px] object-cover rounded-lg" src="assets/image/image.jpg" alt="Menthe Verte">
-
-    <h2 class="font-extrabold text-lg mt-3"> Menthe Verte </h2>
-
-    <div class="flex justify-between items-center w-full mt-3 text-sm">
-        <p>Quantity : 46 </p>
-        <p class="font-bold text-[#689F38]"> 35 DH </p>
-    </div>
-</article>
-<article class="flex flex-col items-center bg-white rounded-xl p-4 border border-gray-300 hover:shadow-xl">
-
-    <img
-        class="w-full h-[160px] object-cover rounded-lg"
-        src="assets/image/image.jpg"
-        alt="Menthe Verte"
-    >
-
-    <h2 class="font-extrabold text-lg mt-3">
-        Menthe Verte
-    </h2>
-
-    <div class="flex justify-between items-center w-full mt-3 text-sm">
-        <p>
-            Quantity : 46
-        </p>
-
-        <p class="font-bold text-[#689F38]">
-            35 DH
-        </p>
-    </div>
-</article>
-<article class="flex flex-col items-center bg-white rounded-xl p-4 border border-gray-300 hover:shadow-xl">
-
-    <img
-        class="w-full h-[160px] object-cover rounded-lg"
-        src="assets/image/image.jpg"
-        alt="Menthe Verte"
-    >
-
-    <h2 class="font-extrabold text-lg mt-3">
-        Menthe Verte
-    </h2>
-
-    <div class="flex justify-between items-center w-full mt-3 text-sm">
-        <p>
-            Quantity : 46
-        </p>
-
-        <p class="font-bold text-[#689F38]">
-            35 DH
-        </p>
-    </div>
-</article>
+                <select class="border border-black rounded-lg h-[40px] w-[160px] md:w-[180p] " name="trie" id="trie">
+                    <option value="tous">Tous</option>
+                    <option value="nom">Nom</option>
+                    <option value="prix">Prix</option>
+                    <option value="quantite">Quantité</option>
+                </select>
+            </div>
+            <div>
+                <button class="border h-[40px] w-[130px] rounded-lg bg-[#166534] text-white hover:bg-[#22C55E]">↻
+                    Réinitialiser</button>
+            </div>
         </section>
+        <section id="les-cartes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mx-4 md:mx-[50px] rounded-xl p-5">
+            <article class="flex flex-col items-center bg-white rounded-xl p-4 border border-gray-300 hover:shadow-xl">
+
+                <img class="w-full h-[160px] rounded-lg" src="assets/image/image.jpg" alt="Menthe Verte">
+
+                <h2 class="font-extrabold text-lg mt-3">
+                    Menthe Verte
+                </h2>
+
+                <div class="flex justify-between items-center w-full mt-3 text-sm">
+                    <p>
+                        Quantity : 46
+                    </p>
+
+                    <p class="font-bold text-[#689F38]">
+                        35 DH
+                    </p>
+                </div>
+            </article>
+            <article class="flex flex-col items-center bg-white rounded-xl p-4 border border-gray-300 hover:shadow-xl">
+
+                <img class="w-full h-[160px] object-cover rounded-lg" src="assets/image/image.jpg" alt="Menthe Verte">
+
+                <h2 class="font-extrabold text-lg mt-3"> Menthe Verte </h2>
+
+                <div class="flex justify-between items-center w-full mt-3 text-sm">
+                    <p>Quantity : 46 </p>
+                    <p class="font-bold text-[#689F38]"> 35 DH </p>
+                </div>
+            </article>
+            <article class="flex flex-col items-center bg-white rounded-xl p-4 border border-gray-300 hover:shadow-xl">
+
+                <img class="w-full h-[160px] object-cover rounded-lg" src="assets/image/image.jpg" alt="Menthe Verte">
+
+                <h2 class="font-extrabold text-lg mt-3">
+                    Menthe Verte
+                </h2>
+
+                <div class="flex justify-between items-center w-full mt-3 text-sm">
+                    <p>
+                        Quantity : 46
+                    </p>
+
+                    <p class="font-bold text-[#689F38]">
+                        35 DH
+                    </p>
+                </div>
+            </article>
+            <article class="flex flex-col items-center bg-white rounded-xl p-4 border border-gray-300 hover:shadow-xl">
+
+                <img class="w-full h-[160px] object-cover rounded-lg" src="assets/image/image.jpg" alt="Menthe Verte">
+
+                <h2 class="font-extrabold text-lg mt-3">
+                    Menthe Verte
+                </h2>
+
+                <div class="flex justify-between items-center w-full mt-3 text-sm">
+                    <p>
+                        Quantity : 46
+                    </p>
+
+                    <p class="font-bold text-[#689F38]">
+                        35 DH
+                    </p>
+                </div>
+            </article>
+        </section>
+
+        
+<dialog id="dialogAjouter"
+    class="w-[400px] max-w-[90%] rounded-xl p-6 border border-gray-300 shadow-xl m-auto backdrop:backdrop-blur-md backdrop:bg-black/30">
+
+    <h1 class="text-xl font-bold mb-5">
+        Ajouter une plante
+    </h1>
+
+    <form id="formAjouter" class="flex flex-col gap-3">
+
+        <div>
+            <label for="nom" class="font-bold">Nom *</label>
+            <input id="nom" name="nom" type="text" required placeholder="Nom de la plante..." class="w-full h-[40px] border-2 border-gray-300 rounded-lg px-3">
+        </div>
+
+        <div>
+            <label for="nomScientifique" class="font-bold">Nom scientifique *</label>
+            <input id="nomScientifique" name="nomScientifique" type="text" required placeholder="Nom scientifique..." class="w-full h-[40px] border-2 border-gray-300 rounded-lg px-3">
+        </div>
+
+        <div>
+            <label for="categorie" class="font-bold">Catégorie *</label>
+            <input id="categorie" name="categorie" type="text" required placeholder="Ex : Aromatique" class="w-full h-[40px] border-2 border-gray-300 rounded-lg px-3">
+        </div>
+
+        <div>
+            <label for="exposition" class="font-bold">Exposition *</label>
+            <input id="exposition" name="exposition" type="text" required placeholder="Ex : Mi-ombre" class="w-full h-[40px] border-2 border-gray-300 rounded-lg px-3">
+        </div>
+
+        <div>
+            <label for="arrosage" class="font-bold">Arrosage *</label>
+            <input id="arrosage" name="arrosage" type="text" required placeholder="Ex : Fréquent" class="w-full h-[40px] border-2 border-gray-300 rounded-lg px-3">
+        </div>
+
+        <div>
+            <label for="quantite" class="font-bold">Quantité *</label>
+            <input id="quantite" name="quantite" type="number" min="0" required placeholder="Quantité..." class="w-full h-[40px] border-2 border-gray-300 rounded-lg px-3">
+        </div>
+
+        <div>
+            <label for="prix" class="font-bold">Prix (DH) *</label>
+            <input id="prix" name="prix" type="number" min="0" step="0.01" required placeholder="Prix en DH..." class="w-full h-[40px] border-2 border-gray-300 rounded-lg px-3">
+        </div>
+
+        <div>
+            <label for="image" class="font-bold">Image *</label>
+            <input id="image" name="image" type="text" required placeholder="Lien de l'image..." class="w-full h-[40px] border-2 border-gray-300 rounded-lg px-3">
+        </div>
+
+        <div class="flex justify-end gap-3 mt-4">
+            <button type="button" id="annuler" class="px-4 py-2 rounded-lg border border-gray-300 hover:bg-gray-100">
+                Annuler
+            </button>
+            <button type="submit" class="px-4 py-2 rounded-lg bg-[#166534] text-white hover:bg-[#15803D]">
+                Ajouter
+            </button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="cartdetails">
+        <h1>details</h1>
+</dialog>
     </main>
 
-   <script src="script.js"></script> 
+    <script src="script.js"></script>
 </body>
-
 
 </html>
