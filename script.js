@@ -127,6 +127,7 @@ function afficher(plantes) {
                 const btnModifier = document.createElement("button");
                 btnModifier.textContent = "Modifier";
                 btnModifier.setAttribute("id", "btnModifier");
+                btnModifier.classList.add("text-gray-500","border","border","rounded-xl","p-[6px]")
                 btnModifier.addEventListener("click", (e) => {
                         e.stopPropagation();
                         console.log("btnModifier");
@@ -135,6 +136,7 @@ function afficher(plantes) {
                 const btnSupprimer = document.createElement("button");
                 btnSupprimer.textContent = "Supprimer"
                 btnSupprimer.setAttribute("id", "btnSupprimer");
+                btnSupprimer.classList.add("text-red-500","border","border","rounded-xl","p-[6px]")
                 btnSupprimer.addEventListener("click", (e) => {
                         e.stopPropagation();
                         confimation.showModal();
