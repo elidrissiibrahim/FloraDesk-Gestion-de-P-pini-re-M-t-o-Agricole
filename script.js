@@ -4,9 +4,7 @@ const dialogcart = document.getElementById("dialogcart");
 const btnannuler = document.getElementById("annuler");
 const carts = document.getElementById("les-cartes");
 const total = document.getElementById("total");
-const chercher = document.getElementById("filtre");
 const btnpush = document.getElementById("btnpush");
-
 
 const nom = document.getElementById("nom");
 const categorie = document.getElementById("categorie");
@@ -43,8 +41,21 @@ btnFermer.addEventListener("click", () => {
         dialogcart.close();
 });
 
+const annulerconfirmation = document.getElementById("annulerconfirmation");
+const validconfirmation = document.getElementById("validconfirmation");
+const confimation = document.getElementById("confimation")
 
 
+let editid = null ;
+annulerconfirmation.addEventListener("click", ()=>{
+        confimation.close();
+});
+validconfirmation.addEventListener("click", ()=>{
+        Supprimer(editid)
+        confimation.close()
+});
+const chercherByName = document.getElementById("filtre");
+       
 
 let plantes = [];
 
@@ -56,6 +67,9 @@ async function recupirationdata() {
         afficher(plantes)
         console.log(plantes);
         TableauDeBord();
+         chercherByName.addEventListener("input" , ()=>{
+                Chercher(plantes);
+        })
 }
 
 function afficher(plantes) {
@@ -123,8 +137,9 @@ function afficher(plantes) {
                 btnSupprimer.setAttribute("id", "btnSupprimer");
                 btnSupprimer.addEventListener("click", (e) => {
                         e.stopPropagation();
-                        Supprimer(element.id)
-                })
+                        confimation.showModal();
+                                editid = element.id
+        })
 
                 divbtn.append(btnModifier, btnSupprimer)
 
@@ -199,4 +214,11 @@ function Supprimer(id) {
         afficher(plantes);
         TableauDeBord();
         dialogcart.close();
+}
+
+
+
+function Chercher(data){
+        const resultat = data.filter(e => e.name.toLowerCase().includes(chercherByName.value.toLowerCase()));
+        afficher(resultat)
 }
