@@ -31,19 +31,19 @@
                 </div>
                 <div class="flex justify-center items-center flex-col border rounded-2xl h-[100px] ">
                     <h2 class="font-bold">TOTAL</h2>
-                    <p id="touts" >122</p>
+                    <p id="touts">122</p>
                 </div>
                 <div class="flex justify-center items-center flex-col border rounded-2xl h-[100px]">
                     <h2 class="font-bold">Quantite globale</h2>
                     <p id="Quantite">122</p>
-                </div >
+                </div>
                 <div class="flex justify-center items-center flex-col border rounded-2xl h-[100px] ">
                     <h2 class="font-bold">Valeur financiere</h2>
                     <p id="Valeur">122</p>
                 </div>
                 <div class="flex justify-center items-center flex-col border border-red-400 rounded-2xl h-[100px] ">
                     <h2 class="font-bold">Stock critique</h2>
-                    <p id="critique" >122</p>
+                    <p id="critique">122</p>
                 </div>
             </div>
         </section>
@@ -199,30 +199,34 @@
             </form>
         </dialog>
 
-        <!-- <dialog id="dialogcart"
-    class="w-[400px] max-w-[90%] rounded-xl p-6 m-auto shadow-xl backdrop:backdrop-blur-md backdrop:bg-black/30">
-    <div>
-        <h2 id="detailTitre" class="text-2xl font-bold text-[#166534] mb-4">Nom</h2>
-            <button id="btnFermer"></button>
-    </div>
-    
+        <dialog id="dialogcart" class="rounded-xl p-6 m-auto shadow-xl backdrop:backdrop-blur-md backdrop:bg-black/30">
+            <div class="flex justify-between items-center">
+                <h2 id="detailTitre" class="text-2xl font-bold text-[#166534] mb-4">Nom</h2>
+                <button id="btnFermer">X</button>
+            </div>
 
-    <img id="detailImage" class="w-full h-[180px] object-cover rounded-lg mb-4" src="" alt="">
+            <div class="flex gap-4 p-[20px]">
 
-    <div class="grid">
-        <p>Catégorie : <span id="detailCategorie"></span></p>
-        <p>Exposition : <span id="detailExposition"></span></p>
-        <p>Arrosage : <span id="detailArrosage"></span></p>
-        <p>Quantité : <span id="detailQuantite"></span></p>
-        <p>Prix : <span id="detailPrix"></span> DH</p>
-    </div>
+            
+            <div>
+                <img id="detailImage" class="w-full h-[180px] object-cover rounded-lg mb-4" src="" alt="">
+            </div>
 
-    <div class="flex justify-end gap-3 mt-6">
-        <button id="btnModifier" class="h-[22px] w-[22px]"><img class="h-[40px] w-[40px] bg-yellow-100 hover:bg-yellow-200 flex items-center justify-center" src="assets/icones/stylo.png" alt=""></button>
-        <button id="btnSupprimer" class="h-[30px] w-[30px]"><img src="assets/icones/effacer.png" alt=""></button>
-    </div>
+            <div class="grid gap-4">
+                <div class="grid gap-3 ">
+                    <p>Catégorie : <span id="detailCategorie"></span></p>
+                    <p>Exposition : <span id="detailExposition"></span></p>
+                    <p>Quantité : <span id="detailQuantite"></span></p>
+                    <p>Prix : <span id="detailPrix"></span> DH</p>
+                </div>
 
-</dialog> -->
+                <div class="flex items-center justify-around gap-3 mt-6">
+                    <button id="btnModifier" class="">Modifier</button>
+                    <button id="btnSupprimer" class="text-red-500">Supprimer</button>
+                </div>
+            </div>
+        </div>
+        </dialog>
 
 
 

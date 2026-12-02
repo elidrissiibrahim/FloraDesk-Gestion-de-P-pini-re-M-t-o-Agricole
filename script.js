@@ -22,15 +22,38 @@ const critique = document.getElementById("critique");
 
 const information = document.getElementById("information");
 const more = document.getElementById("more");
+information.hidden = true;
 
-more.addEventListener("click" , ()=>{
-        if (information.hidden === true ){
-                information.hidden = false; 
-        } 
-        else{
-                information.hidden = true; 
-        }
+more.addEventListener("click", () => {
+        if (information.hidden === true)
+                information.hidden = false;
+        else
+                information.hidden = true
 });
+btnajouter.addEventListener("click", () => {
+        dialogAjouter.showModal();
+});
+btnannuler.addEventListener("click", () => {
+        dialogAjouter.close();
+});
+
+const btnModifier = document.getElementById("btnModifier");
+const btnSupprimer = document.getElementById("btnSupprimer");
+const btnFermer = document.getElementById("btnFermer")
+
+btnModifier.addEventListener("click", () => {
+        console.log("btnModifier");
+})
+let id = null ;
+btnSupprimer.addEventListener("click", () => {
+        Supprimer(id)
+})
+btnFermer.addEventListener("click", () => {
+        dialogcart.close();
+});
+
+
+
 
 let plantes = [];
 
@@ -45,12 +68,7 @@ async function recupirationdata() {
 
 }
 
-btnajouter.addEventListener("click", () => {
-        dialogAjouter.showModal();
-});
-btnannuler.addEventListener("click", () => {
-        dialogAjouter.close();
-});
+
 
 
 function afficher(plantes) {
@@ -104,24 +122,25 @@ function afficher(plantes) {
                 article.append(div)
                 carts.append(article);
 
-                // article.addEventListener("click", () => {
+                article.addEventListener("click", () => {
 
-                //         document.getElementById("detailImage").src = element.image;
+                        id = element.id;
 
-                //         document.getElementById("detailScientifique").textContent = element.nomScientifique;
+                        document.getElementById("detailTitre").textContent = element.name;
 
-                //         document.getElementById("detailCategorie").textContent = element.categorie;
+                        document.getElementById("detailImage").src = element.image;
 
-                //         document.getElementById("detailExposition").textContent = element.exposition;
+                        document.getElementById("detailCategorie").textContent = element.category;
 
-                //         document.getElementById("detailArrosage").textContent = element.arrosage;
+                        document.getElementById("detailExposition").textContent = element.exposition;
 
-                //         document.getElementById("detailQuantite").textContent = element.quantite;
+                        document.getElementById("detailQuantite").textContent = element.quantity;
 
-                //         document.getElementById("detailPrix").textContent = element.prix;
+                        document.getElementById("detailPrix").textContent = element.price;
 
-                //         dialogcart.showModal();
-                // })
+                        dialogcart.showModal();
+                })
+
 
         });
 
@@ -130,13 +149,13 @@ function afficher(plantes) {
 function ajouter() {
 
         const plante = {
-                id: "id",
+                id: crypto.randomUUID(),
                 name: nom.value,
                 category: categorie.value,
                 exposition: exposition.value,
                 quantity: Number(quantity.value),
                 price: Number(price.value),
-                image: "./assets/image/image.jpg"
+                image: image.value ? image.value : "./assets/image/image.jpg"
         };
 
         plantes.unshift(plante);
@@ -148,23 +167,31 @@ btnpush.addEventListener("click", (e) => {
         e.preventDefault();
         ajouter();
         dialogAjouter.close();
+        TableauDeBord()
 })
 recupirationdata()
 
 
-function TableauDeBord(){
-        const  references = plantes.length;
-                touts.textContent = references;
+function TableauDeBord() {
+        const references = plantes.length;
+        touts.textContent = references;
 
 
-        const QuantiteGlobale = plantes.reduce((prev,cuur) => prev + cuur.quantity , 0);
-                Quantite.textContent = QuantiteGlobale;
+        const QuantiteGlobale = plantes.reduce((prev, cuur) => prev + cuur.quantity, 0);
+        Quantite.textContent = QuantiteGlobale;
 
-        const ValeurFinanciereTotale = plantes.reduce((prev , cuur) => prev + cuur.quantity * cuur.price , 0);
-                Valeur.textContent = ValeurFinanciereTotale +" DH";
+        const ValeurFinanciereTotale = plantes.reduce((prev, cuur) => prev + cuur.quantity * cuur.price, 0);
+        Valeur.textContent = ValeurFinanciereTotale + " DH";
 
 
-        const StockCritique= plantes.filter(element => element.quantity <= 5 ).length ;
-                critique.textContent =StockCritique;
+        const StockCritique = plantes.filter(element => element.quantity <= 5).length;
+        critique.textContent = StockCritique;
 
 };
+
+function Supprimer(id){
+        plantes = plantes.filter(element => element.id !== id );
+        afficher(plantes);
+        TableauDeBord();
+        dialogcart.close();
+}
