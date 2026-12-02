@@ -1,75 +1,170 @@
 const btnajouter = document.getElementById("ajouter");
 const dialogAjouter = document.getElementById("dialogAjouter");
+const dialogcart = document.getElementById("dialogcart");
 const btnannuler = document.getElementById("annuler");
 const carts = document.getElementById("les-cartes");
+const total = document.getElementById("total");
+const chercher = document.getElementById("filtre");
+const btnpush = document.getElementById("btnpush");
 
 
-let plantes =[];
+const nom = document.getElementById("nom");
+const categorie = document.getElementById("categorie");
+const exposition = document.getElementById("exposition");
+const quantity = document.getElementById("quantite");
+const price = document.getElementById("prix");
+const image = document.createElement("image");
 
-async function recupirationdata(){
-    await fetch("./plants.json").then(async(response)=>{
-    data = await response.json();
-    plantes  = data.plants
+const touts = document.getElementById("touts");
+const Quantite = document.getElementById("Quantite");
+const Valeur = document.getElementById("Valeur");
+const critique = document.getElementById("critique");
 
-    afficher(plantes)
-    console.log(plantes);
-})
+const information = document.getElementById("information");
+const more = document.getElementById("more");
+
+more.addEventListener("click" , ()=>{
+        if (information.hidden === true ){
+                information.hidden = false; 
+        } 
+        else{
+                information.hidden = true; 
+        }
+});
+
+let plantes = [];
+
+async function recupirationdata() {
+        const response = await fetch("./plants.json");
+        const data = await response.json();
+        plantes = data.plants
+
+        afficher(plantes)
+        console.log(plantes);
+        TableauDeBord();
+
 }
-btnajouter.addEventListener("click", ()=>{
-    dialogAjouter.showModal();
+
+btnajouter.addEventListener("click", () => {
+        dialogAjouter.showModal();
 });
-btnannuler.addEventListener("click" ,()=> {
-    dialogAjouter.close();
+btnannuler.addEventListener("click", () => {
+        dialogAjouter.close();
 });
 
-function afficher(plantes){
-    
-    carts.textContent="";
 
-    plantes.forEach(element=>{
-        const article = document.createElement("article");
-                article.classList.add("flex","flex-col","items-center","bg-white","rounded-xl","p-4","border","border-gray-300","hover:shadow-xl")
-        
-        const img = document.createElement("img");
-                img.src= element.image
-                img.classList.add("w-full","h-[160px]","object-cover","rounded-lg");
+function afficher(plantes) {
+
+        carts.textContent = "";
+        total.textContent = "Total : " + plantes.length;
+        console.log(plantes);
+
+
+        plantes.forEach(element => {
+
+                const article = document.createElement("article");
+                article.classList.add("flex", "flex-col", "items-center", "bg-white", "rounded-xl", "p-4", "border", "border-gray-300", "hover:shadow-xl")
+
+                const img = document.createElement("img");
+                img.src = element.image
+                img.classList.add("w-full", "h-[160px]", "object-cover", "rounded-lg");
 
                 article.append(img)
 
-        const titre = document.createElement("h2");
-                titre.textContent= element.name;
-                titre.classList.add("font-extrabold","text-lg","mt-3");
+                const titre = document.createElement("h2");
+                titre.textContent = element.name;
+                titre.classList.add("font-extrabold", "text-lg", "mt-3");
 
                 article.append(titre);
 
-        const quantity = document.createElement("p");
-                quantity.textContent =element.quantity;
-               
-        const prix = document.createElement("p");
-                prix.classList.add("font-bold","text-[#689F38]");
-                prix.textContent = element.price +" DH";
+                const quantity = document.createElement("p");
+                if (element.quantity <= 5) {
+                        article.classList.add("border-2", "border-red-400");
 
-        const div = document.createElement("div");
-                div.classList.add("flex","justify-between","items-center","w-full","mt-3","text-sm");
+                        const p = document.createElement("span");
 
-                div.append(quantity , prix);
+                        p.textContent = " (Stock critique)";
+                        p.classList.add("font-bold", "text-red-500");
+
+                        quantity.textContent = element.quantity;
+                        quantity.appendChild(p);
+                }
+                else {
+                        quantity.textContent = element.quantity;
+                }
+
+                const prix = document.createElement("p");
+                prix.classList.add("font-bold", "text-[#689F38]");
+                prix.textContent = element.price + " DH";
+
+                const div = document.createElement("div");
+                div.classList.add("flex", "justify-between", "items-center", "w-full", "mt-3", "text-sm");
+
+                div.append(quantity, prix);
                 article.append(div)
                 carts.append(article);
-    });
 
+                // article.addEventListener("click", () => {
 
+                //         document.getElementById("detailImage").src = element.image;
 
+                //         document.getElementById("detailScientifique").textContent = element.nomScientifique;
 
-        // <article class="flex flex-col items-center bg-white rounded-xl p-4 border border-gray-300 hover:shadow-xl">
+                //         document.getElementById("detailCategorie").textContent = element.categorie;
 
-        //         <img class="w-full h-[160px] object-cover rounded-lg" src="assets/image/image.jpg" alt="Menthe Verte">
+                //         document.getElementById("detailExposition").textContent = element.exposition;
 
-        //         <h2 class="font-extrabold text-lg mt-3"> Menthe Verte </h2>
+                //         document.getElementById("detailArrosage").textContent = element.arrosage;
 
-        //         <div class="flex justify-between items-center w-full mt-3 text-sm">
-        //             <p>Quantity : 46 </p>
-        //             <p class="font-bold text-[#689F38]"> 35 DH </p>
-        //         </div>
-        //     </article>
+                //         document.getElementById("detailQuantite").textContent = element.quantite;
+
+                //         document.getElementById("detailPrix").textContent = element.prix;
+
+                //         dialogcart.showModal();
+                // })
+
+        });
+
 }
+
+function ajouter() {
+
+        const plante = {
+                id: "id",
+                name: nom.value,
+                category: categorie.value,
+                exposition: exposition.value,
+                quantity: Number(quantity.value),
+                price: Number(price.value),
+                image: "./assets/image/image.jpg"
+        };
+
+        plantes.unshift(plante);
+        afficher(plantes);
+        formAjouter.reset();
+}
+
+btnpush.addEventListener("click", (e) => {
+        e.preventDefault();
+        ajouter();
+        dialogAjouter.close();
+})
 recupirationdata()
+
+
+function TableauDeBord(){
+        const  references = plantes.length;
+                touts.textContent = references;
+
+
+        const QuantiteGlobale = plantes.reduce((prev,cuur) => prev + cuur.quantity , 0);
+                Quantite.textContent = QuantiteGlobale;
+
+        const ValeurFinanciereTotale = plantes.reduce((prev , cuur) => prev + cuur.quantity * cuur.price , 0);
+                Valeur.textContent = ValeurFinanciereTotale +" DH";
+
+
+        const StockCritique= plantes.filter(element => element.quantity <= 5 ).length ;
+                critique.textContent =StockCritique;
+
+};
