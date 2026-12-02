@@ -37,17 +37,8 @@ btnannuler.addEventListener("click", () => {
         dialogAjouter.close();
 });
 
-const btnModifier = document.getElementById("btnModifier");
-const btnSupprimer = document.getElementById("btnSupprimer");
 const btnFermer = document.getElementById("btnFermer")
 
-btnModifier.addEventListener("click", () => {
-        console.log("btnModifier");
-})
-let id = null ;
-btnSupprimer.addEventListener("click", () => {
-        Supprimer(id)
-})
 btnFermer.addEventListener("click", () => {
         dialogcart.close();
 });
@@ -65,11 +56,7 @@ async function recupirationdata() {
         afficher(plantes)
         console.log(plantes);
         TableauDeBord();
-
 }
-
-
-
 
 function afficher(plantes) {
 
@@ -119,12 +106,32 @@ function afficher(plantes) {
                 div.classList.add("flex", "justify-between", "items-center", "w-full", "mt-3", "text-sm");
 
                 div.append(quantity, prix);
-                article.append(div)
+
+                const divbtn = document.createElement("div");
+                divbtn.classList.add("flex", "justify-end", "items-center", "w-full", "gap-3", "mt-6");
+
+                const btnModifier = document.createElement("button");
+                btnModifier.textContent = "Modifier";
+                btnModifier.setAttribute("id", "btnModifier");
+                btnModifier.addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        console.log("btnModifier");
+                })
+
+                const btnSupprimer = document.createElement("button");
+                btnSupprimer.textContent = "Supprimer"
+                btnSupprimer.setAttribute("id", "btnSupprimer");
+                btnSupprimer.addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        Supprimer(element.id)
+                })
+
+                divbtn.append(btnModifier, btnSupprimer)
+
+                article.append(div, divbtn);
                 carts.append(article);
 
                 article.addEventListener("click", () => {
-
-                        id = element.id;
 
                         document.getElementById("detailTitre").textContent = element.name;
 
@@ -140,8 +147,6 @@ function afficher(plantes) {
 
                         dialogcart.showModal();
                 })
-
-
         });
 
 }
@@ -189,8 +194,8 @@ function TableauDeBord() {
 
 };
 
-function Supprimer(id){
-        plantes = plantes.filter(element => element.id !== id );
+function Supprimer(id) {
+        plantes = plantes.filter(element => element.id !== id);
         afficher(plantes);
         TableauDeBord();
         dialogcart.close();
