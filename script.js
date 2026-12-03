@@ -23,6 +23,7 @@ const more = document.getElementById("more");
 const trieparcategory = document.getElementById("trieparcategory");
 
 const trie = document.getElementById("trie");
+const btnReinit = document.getElementById("btnReinit");
 
 information.hidden = true;
 
@@ -308,6 +309,12 @@ function filter(){
                 }
                 afficher(resultat)
         }
+btnReinit.addEventListener("click", ()=>{
+        chercherByName.value = "";
+        trie.value = "tous";
+        trieparcategory.value = "";
+        afficher(plantes);
+});
 
 function colectCategorie(){
 
