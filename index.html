@@ -54,21 +54,29 @@
                 <img class="w-[20px] h-[20px]" src="./assets/icones/plante.png" alt="">
             </div>
             <div>
-                <label for="filtre">Chercher :</label>
-                <input class="border h-[40px] rounded-lg " id="filtre" type="text" placeholder="Chercher des Plants">
+                <input class="border h-[40px] rounded-3xl " id="filtre" type="text" placeholder="    Chercher des Plants">
+            </div>
+            <div class="flex items-center gap-2 whitespace-nowrap">
+                <label for="trieparcategory" class="text-sm font-medium">Trier par categorie :</label>
+                <select class="border border-black rounded-3xl h-[40px] w-[160px] md:w-[180p] " name="trieparcategory" id="trieparcategory">
+                    <option value="tous">Tous</option>
+                </select>
             </div>
             <div class="flex items-center gap-2 whitespace-nowrap">
                 <label for="trie" class="text-sm font-medium">Trier par :</label>
-                <select class="border border-black rounded-lg h-[40px] w-[160px] md:w-[180p] " name="trie" id="trie">
+                <select class="border border-black rounded-3xl h-[40px] w-[160px] md:w-[180p] " name="trie" id="trie">
                     <option value="tous">Tous</option>
-                    <option value="nom">Nom</option>
-                    <option value="prix">Prix</option>
-                    <option value="quantite">Quantité</option>
+                    <option value="nom croissant">Nom ➚</option>
+                    <option value="nom decroissant">Nom ➘</option>
+                    <option value="prix croissant">Prix ➚</option>
+                    <option value="prix decroissant">Prix ➘</option>
+                    <option value="quantite">Quantité ➚</option>
+                    <option value="quantite">Quantité ➘</option>
                 </select>
             </div>
             <div>
                 <button class="border h-[40px] w-[130px] rounded-lg bg-[#166534] text-white hover:bg-[#22C55E]">↻
-                    Réinitialiser</button>
+                    Reinitialiser</button>
             </div>
         </section>
         <section id="les-cartes"
@@ -168,7 +176,7 @@
 
                 <div>
                     <label for="exposition" class="font-bold">Exposition :</label>
-                    <input id="exposition" name="exposition" type="text" required placeholder="Ex : Mi-ombre"
+                    <input id="i" name="exposition" type="text" required placeholder="Ex : Mi-ombre"
                         class="w-full h-[40px] border-2 border-gray-300 rounded-lg px-3">
                 </div>
 
@@ -236,6 +244,9 @@
             <button id="annulerconfirmation">annuler</button>
             <button id="validconfirmation">ok</button>
         </div>
+        </dialog>
+        <dialog id="dialogmod" class="w-[400px] max-w-[90%] rounded-xl p-6 border border-gray-300 shadow-xl m-auto" >
+            <p>la plante est Modifier</p>
         </dialog>
     </main>
     <script src="script.js"></script>

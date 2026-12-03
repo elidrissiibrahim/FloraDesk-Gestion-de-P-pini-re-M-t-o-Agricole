@@ -8,10 +8,10 @@ const btnpush = document.getElementById("btnpush");
 
 const nom = document.getElementById("nom");
 const categorie = document.getElementById("categorie");
-const exposition = document.getElementById("exposition");
+const exposition = document.getElementById("i");
 const quantity = document.getElementById("quantite");
 const price = document.getElementById("prix");
-const image = document.createElement("image");
+const image = document.getElementById("image");
 
 const touts = document.getElementById("touts");
 const Quantite = document.getElementById("Quantite");
@@ -20,6 +20,8 @@ const critique = document.getElementById("critique");
 
 const information = document.getElementById("information");
 const more = document.getElementById("more");
+const trieparcategory = document.getElementById("trieparcategory");
+
 information.hidden = true;
 
 more.addEventListener("click", () => {
@@ -43,19 +45,21 @@ btnFermer.addEventListener("click", () => {
 
 const annulerconfirmation = document.getElementById("annulerconfirmation");
 const validconfirmation = document.getElementById("validconfirmation");
-const confimation = document.getElementById("confimation")
+const confimation = document.getElementById("confimation");
 
+const dialogmod = document.getElementById("dialogmod");
+let editid = null;
+let idModifier = null;
 
-let editid = null ;
-annulerconfirmation.addEventListener("click", ()=>{
+annulerconfirmation.addEventListener("click", () => {
         confimation.close();
 });
-validconfirmation.addEventListener("click", ()=>{
+validconfirmation.addEventListener("click", () => {
         Supprimer(editid)
         confimation.close()
 });
 const chercherByName = document.getElementById("filtre");
-       
+
 
 let plantes = [];
 
@@ -67,9 +71,14 @@ async function recupirationdata() {
         afficher(plantes)
         console.log(plantes);
         TableauDeBord();
-         chercherByName.addEventListener("input" , ()=>{
+        chercherByName.addEventListener("input", () => {
                 Chercher(plantes);
-        })
+        });
+        colectCategorie();
+        trieparcategory.addEventListener("change", ()=> {
+             filtercategorie(plantes);   
+        });
+        
 }
 
 function afficher(plantes) {
@@ -127,21 +136,22 @@ function afficher(plantes) {
                 const btnModifier = document.createElement("button");
                 btnModifier.textContent = "Modifier";
                 btnModifier.setAttribute("id", "btnModifier");
-                btnModifier.classList.add("text-gray-500","border","border","rounded-xl","p-[6px]")
+                btnModifier.classList.add("text-gray-500", "border", "border", "rounded-xl", "p-[6px]")
                 btnModifier.addEventListener("click", (e) => {
                         e.stopPropagation();
-                        console.log("btnModifier");
-                })
+                        dialogAjouter.showModal();
+                        Modifier(element.id);
+                });
 
                 const btnSupprimer = document.createElement("button");
                 btnSupprimer.textContent = "Supprimer"
                 btnSupprimer.setAttribute("id", "btnSupprimer");
-                btnSupprimer.classList.add("text-red-500","border","border","rounded-xl","p-[6px]")
+                btnSupprimer.classList.add("text-red-500", "border", "border", "rounded-xl", "p-[6px]")
                 btnSupprimer.addEventListener("click", (e) => {
                         e.stopPropagation();
                         confimation.showModal();
-                                editid = element.id
-        })
+                        editid = element.id;
+                });
 
                 divbtn.append(btnModifier, btnSupprimer)
 
@@ -170,19 +180,47 @@ function afficher(plantes) {
 
 function ajouter() {
 
-        const plante = {
-                id: crypto.randomUUID(),
-                name: nom.value,
-                category: categorie.value,
-                exposition: exposition.value,
-                quantity: Number(quantity.value),
-                price: Number(price.value),
-                image: image.value ? image.value : "./assets/image/image.jpg"
-        };
+        if (idModifier) {
 
-        plantes.unshift(plante);
-        afficher(plantes);
-        formAjouter.reset();
+               const plante = plantes.find(element => element.id === idModifier)
+                
+                plante.name= nom.value;
+                plante.category = categorie.value;
+                plante.exposition= exposition.value;
+                plante.quantity= Number(quantity.value);
+                plante.price= Number(price.value);
+                plante.image= image.value ? image.value : "./assets/image/image.jpg";
+                console.log(plante);
+
+                afficher(plantes);
+                idModifier = null;
+                formAjouter.reset();
+                dialogmod.showModal();
+                setTimeout(()=>{
+                        dialogmod.close();       
+                },500);
+
+
+        }
+        else {
+                const plante = {
+                        id: crypto.randomUUID(),
+                        name: nom.value,
+                        category: categorie.value,
+                        exposition: exposition.value,
+                        quantity: Number(quantity.value),
+                        price: Number(price.value),
+                        image: image.value ? image.value : "./assets/image/image.jpg"
+                };
+
+                plantes.unshift(plante);
+                afficher(plantes);
+                btnpush.textContent = "Ajouter"
+                formAjouter.reset();
+        }
+        colectCategorie();
+
+
 }
 
 btnpush.addEventListener("click", (e) => {
@@ -218,9 +256,62 @@ function Supprimer(id) {
         dialogcart.close();
 }
 
+function Modifier(id) {
+        let plante = plantes.find(plante => plante.id === id);
 
+        nom.value = plante.name;
+        categorie.value = plante.category;
+        exposition.value = plante.exposition;
+        quantity.value = plante.quantity;
+        price.value = plante.price;
+        image.value = plante.image;
 
-function Chercher(data){
-        const resultat = data.filter(e => e.name.toLowerCase().includes(chercherByName.value.toLowerCase()));
+        idModifier = plante.id;
+        btnpush.textContent = "enregistrer"
+        console.log(idModifier);
+
+}
+
+function Chercher(data) {
+        const resultat = data.filter(e =>
+                e.name.toLowerCase().includes(chercherByName.value.toLowerCase()) || e.scientificName.toLowerCase().includes(chercherByName.value.toLowerCase()));
         afficher(resultat)
 }
+function filtercategorie(data){
+        const resultat = data.filter(e => {
+                if(trieparcategory.value ==="tous"){
+                        return data;
+                }
+                else{
+                    return e.category.toLowerCase().includes(trieparcategory.value.toLowerCase())   
+                } 
+        });
+        afficher(resultat);
+}
+
+function colectCategorie(){
+
+        let categories = [];
+
+        plantes.forEach(element =>{
+                if(!categories.includes(element.category)){
+                        categories.push(element.category);
+                }
+        });
+        trieparcategory.textContent ="";
+                const Tous = document.createElement("option");
+                Tous.value = "tous";
+                Tous.textContent = "tous";
+                trieparcategory.append(Tous)
+
+        categories.forEach(element =>{
+
+                const option = document.createElement("option");
+                option.value = element;
+                option.textContent = element;
+
+                trieparcategory.append(option)
+                
+        });
+}
+
