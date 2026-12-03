@@ -22,6 +22,8 @@ const information = document.getElementById("information");
 const more = document.getElementById("more");
 const trieparcategory = document.getElementById("trieparcategory");
 
+const trie = document.getElementById("trie");
+
 information.hidden = true;
 
 more.addEventListener("click", () => {
@@ -71,13 +73,10 @@ async function recupirationdata() {
         afficher(plantes)
         console.log(plantes);
         TableauDeBord();
-        chercherByName.addEventListener("input", () => {
-                Chercher(plantes);
-        });
+        chercherByName.addEventListener("input",filter)
         colectCategorie();
-        trieparcategory.addEventListener("change", ()=> {
-             filtercategorie(plantes);   
-        });
+        trieparcategory.addEventListener("change",filter)
+        trie.addEventListener("change", filter)
         
 }
 
@@ -193,6 +192,7 @@ function ajouter() {
                 console.log(plante);
 
                 afficher(plantes);
+                TableauDeBord();
                 idModifier = null;
                 formAjouter.reset();
                 dialogmod.showModal();
@@ -215,6 +215,7 @@ function ajouter() {
 
                 plantes.unshift(plante);
                 afficher(plantes);
+                TableauDeBord();
                 btnpush.textContent = "Ajouter"
                 formAjouter.reset();
         }
@@ -252,7 +253,9 @@ function TableauDeBord() {
 function Supprimer(id) {
         plantes = plantes.filter(element => element.id !== id);
         afficher(plantes);
-        TableauDeBord();
+        
+                 TableauDeBord();
+                colectCategorie();
         dialogcart.close();
 }
 
@@ -272,22 +275,39 @@ function Modifier(id) {
 
 }
 
-function Chercher(data) {
-        const resultat = data.filter(e =>
-                e.name.toLowerCase().includes(chercherByName.value.toLowerCase()) || e.scientificName.toLowerCase().includes(chercherByName.value.toLowerCase()));
-        afficher(resultat)
-}
-function filtercategorie(data){
-        const resultat = data.filter(e => {
-                if(trieparcategory.value ==="tous"){
-                        return data;
+function filter(){
+
+                const resultat = plantes.filter(e =>{
+                        const Chercher = e.name.toLowerCase().includes(chercherByName.value.toLowerCase()) ||
+                                         (e.scientificName || "").toLowerCase().includes(chercherByName.value.toLowerCase());
+                                  
+                        const categorie = trieparcategory.value ==="tous" || e.category.toLowerCase().includes(trieparcategory.value.toLowerCase());
+
+                        return Chercher && categorie;
+                });
+
+                switch (trie.value) {
+                        case "nom-croissant":
+                                resultat.sort((a , b) => a.name.localeCompare(b.name))
+                                break;
+                        case "nom-decroissant":
+                                resultat.sort((a, b) => b.name.localeCompare(a.name))
+                                break;
+                        case "prix-croissant":
+                                resultat.sort((a, b) => a.price - b.price)
+                                break;
+                        case "prix-decroissant":
+                                resultat.sort((a, b) => b.price - a.price)
+                                break;
+                        case "quantite-croissant":
+                                resultat.sort((a, b) => a.quantity - b.quantity)
+                                break;
+                        case "quantite-decroissant":
+                                resultat.sort((a, b) => b.quantity - a.quantity)
+                                break;
                 }
-                else{
-                    return e.category.toLowerCase().includes(trieparcategory.value.toLowerCase())   
-                } 
-        });
-        afficher(resultat);
-}
+                afficher(resultat)
+        }
 
 function colectCategorie(){
 
@@ -314,4 +334,3 @@ function colectCategorie(){
                 
         });
 }
-
