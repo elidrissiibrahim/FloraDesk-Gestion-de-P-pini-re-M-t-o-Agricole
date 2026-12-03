@@ -9,12 +9,12 @@
 </head>
 
 <body class="bg-[#F6F7F2]">
-    <header class="flex justify-between items-center bg-[#166534]">
+    <header class="flex flex-col sm:flex-row justify-between items-center gap-3 px-4 py-2 bg-[#166534]">
         <div class="flex items-center gap-2 h-[50px] p-[5px] ml-[10px]">
             <img class="h-[40px] w-[40px]" src="assets/icones/plante.png" alt="">
             <p class="text-[#F6F7F2] font-extrabold">FloraDesk</p>
         </div>
-        <div class="mr-[20px] flex items-center gap-4">
+        <div class="flex items-center justify-between gap-3 w-full sm:w-auto">
             <button id="ajouter" class="rounded-lg h-[40px] w-[150px] bg-white hover:bg-[#FEFCE8]">+ Ajouter</button>
             <button id="more" class="rounded-lg">
                 <img src="assets/icones/icons8-dashboard-48.png" alt="">
@@ -25,8 +25,8 @@
     <main>
 
         <section id="information">
-            <div id="Dashboard" class="grid grid-cols-2 w-[400px] rounded-xl p-6 m-4 shadow-xl gap-4 bg-white">
-                <div class="col-span-2">
+            <div id="Dashboard" class="grid grid-cols-2 lg:grid-cols-4 gap-4 rounded-xl p-6 m-4 shadow-xl bg-white">
+                <div class="col-span-2 lg:col-span-4">
                     <h2 class="font-extrabold">tableau de bord :</h2>
                 </div>
                 <div class="flex justify-center items-center flex-col border rounded-2xl h-[100px] ">
@@ -48,23 +48,23 @@
             </div>
         </section>
         <section
-            class="flex justify-around items-center p-[10px] rounded-2xl bg-white mr-[40px] ml-[40px] mt-[10px] border border-gray-300">
-            <div class="flex items-center gap-2 ">
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 items-center p-4 rounded-2xl bg-white mx-3 md:mx-10 mt-3 border border-gray-300">
+            <div class="flex items-center justify-center gap-2">
                 <p id="total" class="">total : 4 </p>
                 <img class="w-[20px] h-[20px]" src="./assets/icones/plante.png" alt="">
             </div>
-            <div>
+            <div class="flex flex-col gap-1">
                 <input class="border h-[40px] rounded-3xl " id="filtre" type="text" placeholder="    Chercher des Plants">
             </div>
-            <div class="flex items-center gap-2 whitespace-nowrap">
+            <div class="flex flex-col gap-1">
                 <label for="trieparcategory" class="text-sm font-medium">Trier par categorie :</label>
-                <select class="border border-black rounded-3xl h-[40px] w-[160px] md:w-[180p] " name="trieparcategory" id="trieparcategory">
+                <select class="border border-gray-300 rounded-3xl h-10 w-full px-3 " name="trieparcategory" id="trieparcategory">
                     <option value="tous">Tous</option>
                 </select>
             </div>
-            <div class="flex items-center gap-2 whitespace-nowrap">
+            <div class="flex flex-col gap-1">
                 <label for="trie" class="text-sm font-medium">Trier par :</label>
-                <select class="border border-black rounded-3xl h-[40px] w-[160px] md:w-[180p] " name="trie" id="trie">
+                <select class="border border-gray-300 rounded-3xl h-10 w-full px-3" name="trie" id="trie">
                     <option value="tous">Tous</option>
                     <option value="nom-croissant">Nom ➚</option>
                     <option value="nom-decroissant">Nom ➘</option>
@@ -74,8 +74,8 @@
                     <option value="quantite-decroissant">Quantité ➘</option>
                 </select>
             </div>
-            <div>
-                <button class="border h-[40px] w-[130px] rounded-lg bg-[#166534] text-white hover:bg-[#22C55E]">↻
+            <div class="sm:col-span-2 lg:col-span-3 xl:col-span-1">
+                <button class="border h-10 w-full rounded-lg bg-[#166534] text-white hover:bg-[#22C55E]">↻
                     Reinitialiser</button>
             </div>
         </section>
