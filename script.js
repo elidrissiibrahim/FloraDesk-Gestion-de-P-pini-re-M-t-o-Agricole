@@ -8,7 +8,7 @@ const btnpush = document.getElementById("btnpush");
 
 const nom = document.getElementById("nom");
 const categorie = document.getElementById("categorie");
-const exposition = document.getElementById("i");
+const exposition = document.getElementById("exposition");
 const quantity = document.getElementById("quantite");
 const price = document.getElementById("prix");
 const image = document.getElementById("image");
@@ -38,6 +38,8 @@ btnajouter.addEventListener("click", () => {
 });
 btnannuler.addEventListener("click", () => {
         dialogAjouter.close();
+        idModifier = null;
+        formAjouter.reset()
 });
 
 const btnFermer = document.getElementById("btnFermer")
@@ -74,11 +76,11 @@ async function recupirationdata() {
         afficher(plantes)
         console.log(plantes);
         TableauDeBord();
-        chercherByName.addEventListener("input",filter)
+        chercherByName.addEventListener("input", filter)
         colectCategorie();
-        trieparcategory.addEventListener("change",filter)
+        trieparcategory.addEventListener("change", filter)
         trie.addEventListener("change", filter)
-        
+
 }
 
 function afficher(plantes) {
@@ -182,14 +184,14 @@ function ajouter() {
 
         if (idModifier) {
 
-               const plante = plantes.find(element => element.id === idModifier)
-                
-                plante.name= nom.value;
+                const plante = plantes.find(element => element.id === idModifier)
+
+                plante.name = nom.value;
                 plante.category = categorie.value;
-                plante.exposition= exposition.value;
-                plante.quantity= Number(quantity.value);
-                plante.price= Number(price.value);
-                plante.image= image.value ? image.value : "./assets/image/image.jpg";
+                plante.exposition = exposition.value;
+                plante.quantity = Number(quantity.value);
+                plante.price = Number(price.value);
+                plante.image = image.value ? image.value : "./assets/image/image.jpg";
                 console.log(plante);
 
                 afficher(plantes);
@@ -197,9 +199,9 @@ function ajouter() {
                 idModifier = null;
                 formAjouter.reset();
                 dialogmod.showModal();
-                setTimeout(()=>{
-                        dialogmod.close();       
-                },500);
+                setTimeout(() => {
+                        dialogmod.close();
+                }, 500);
 
 
         }
@@ -254,9 +256,9 @@ function TableauDeBord() {
 function Supprimer(id) {
         plantes = plantes.filter(element => element.id !== id);
         afficher(plantes);
-        
-                 TableauDeBord();
-                colectCategorie();
+
+        TableauDeBord();
+        colectCategorie();
         dialogcart.close();
 }
 
@@ -276,68 +278,68 @@ function Modifier(id) {
 
 }
 
-function filter(){
+function filter() {
 
-                const resultat = plantes.filter(e =>{
-                        const Chercher = e.name.toLowerCase().includes(chercherByName.value.toLowerCase()) ||
-                                         (e.scientificName || "").toLowerCase().includes(chercherByName.value.toLowerCase());
-                                  
-                        const categorie = trieparcategory.value ==="tous" || e.category.toLowerCase().includes(trieparcategory.value.toLowerCase());
+        const resultat = plantes.filter(e => {
+                const Chercher = e.name.toLowerCase().includes(chercherByName.value.toLowerCase()) ||
+                        (e.scientificName || "").toLowerCase().includes(chercherByName.value.toLowerCase());
 
-                        return Chercher && categorie;
-                });
+                const categorie = trieparcategory.value === "tous" || e.category.toLowerCase().includes(trieparcategory.value.toLowerCase());
 
-                switch (trie.value) {
-                        case "nom-croissant":
-                                resultat.sort((a , b) => a.name.localeCompare(b.name))
-                                break;
-                        case "nom-decroissant":
-                                resultat.sort((a, b) => b.name.localeCompare(a.name))
-                                break;
-                        case "prix-croissant":
-                                resultat.sort((a, b) => a.price - b.price)
-                                break;
-                        case "prix-decroissant":
-                                resultat.sort((a, b) => b.price - a.price)
-                                break;
-                        case "quantite-croissant":
-                                resultat.sort((a, b) => a.quantity - b.quantity)
-                                break;
-                        case "quantite-decroissant":
-                                resultat.sort((a, b) => b.quantity - a.quantity)
-                                break;
-                }
-                afficher(resultat)
+                return Chercher && categorie;
+        });
+
+        switch (trie.value) {
+                case "nom-croissant":
+                        resultat.sort((a, b) => a.name.localeCompare(b.name))
+                        break;
+                case "nom-decroissant":
+                        resultat.sort((a, b) => b.name.localeCompare(a.name))
+                        break;
+                case "prix-croissant":
+                        resultat.sort((a, b) => a.price - b.price)
+                        break;
+                case "prix-decroissant":
+                        resultat.sort((a, b) => b.price - a.price)
+                        break;
+                case "quantite-croissant":
+                        resultat.sort((a, b) => a.quantity - b.quantity)
+                        break;
+                case "quantite-decroissant":
+                        resultat.sort((a, b) => b.quantity - a.quantity)
+                        break;
         }
-btnReinit.addEventListener("click", ()=>{
+        afficher(resultat)
+}
+btnReinit.addEventListener("click", () => {
         chercherByName.value = "";
         trie.value = "tous";
         trieparcategory.value = "tous";
         afficher(plantes);
 });
 
-function colectCategorie(){
+function colectCategorie() {
 
         let categories = [];
 
-        plantes.forEach(element =>{
-                if(!categories.includes(element.category)){
+        plantes.forEach(element => {
+                if (!categories.includes(element.category)) {
                         categories.push(element.category);
                 }
         });
-        trieparcategory.textContent ="";
-                const Tous = document.createElement("option");
-                Tous.value = "tous";
-                Tous.textContent = "tous";
-                trieparcategory.append(Tous)
+        trieparcategory.textContent = "";
+        const Tous = document.createElement("option");
+        Tous.value = "tous";
+        Tous.textContent = "tous";
+        trieparcategory.append(Tous)
 
-        categories.forEach(element =>{
+        categories.forEach(element => {
 
                 const option = document.createElement("option");
                 option.value = element;
                 option.textContent = element;
 
-                trieparcategory.append(option) 
+                trieparcategory.append(option)
         });
 };
 
@@ -346,9 +348,19 @@ function colectCategorie(){
 
 const ville = document.getElementById("ville");
 const chercherMeteo = document.getElementById("chercherMeteo");
-        chercherMeteo.addEventListener("input", ()=>{
-                
-        });
+const nomville = document.getElementById("nom-ville");
+const temperature = document.getElementById("temperature");
+const precipitation = document.getElementById("precipitation");
+const vent = document.getElementById("vent");
+chercherMeteo.addEventListener("click", () => {
+
+        if (ville.value.trim() === "") {
+                console.log("Veuillez entrer une ville");
+                return;
+        }
+
+        recupirationdeville();
+});
 
 let name = "";
 let latitude = 0;
@@ -357,61 +369,70 @@ let contry = "";
 
 async function recupirationdeville() {
 
-    try {
+        try {
 
-        const url = `https://geocoding-api.open-meteo.com/v1/search?name=${ville.value}&count=1&language=en&format=json`;
+                const url = `https://geocoding-api.open-meteo.com/v1/search?name=${ville.value}&count=1&language=en&format=json`;
 
-        const response = await fetch(url);
+                const response = await fetch(url);
 
-        if (!response.ok) {
-            throw new Error("Erreur lors de la récupération de la ville");
+                if (!response.ok) {
+                        throw new Error("Erreur lors de la récupération de la ville");
+                }
+
+                const data = await response.json();
+
+                if (!data.results || data.results.length === 0) {
+                        throw new Error("Ville introuvable !");
+                }
+
+                const element = data.results[0];
+
+                latitude = element.latitude;
+                longitude = element.longitude;
+                name = element.name;
+                contry = element.country;
+
+                console.log(name, latitude, longitude, contry);
+
+                await recupirationMeteo();
+
+        } catch (error) {
+
+                console.error("Erreur :", error.message);
+
         }
-
-        const data = await response.json();
-
-        if (!data.results || data.results.length === 0) {
-            throw new Error("Ville introuvable !");
-        }
-
-        const element = data.results[0];
-
-        latitude = element.latitude;
-        longitude = element.longitude;
-        name = element.name;
-        contry = element.country;
-
-        console.log(name, latitude, longitude , contry);
-
-        await recupirationMeteo();
-
-    } catch (error) {
-
-        console.error("Erreur :", error.message);
-
-    }
 }
 
 async function recupirationMeteo() {
 
-    try {
+        try {
 
-        const url2 = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,precipitation,wind_speed_10m`;
+                const url2 = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,precipitation,wind_speed_10m`;
 
-        const response = await fetch(url2);
+                const response = await fetch(url2);
 
-        if (!response.ok) {
-            throw new Error("Erreur lors de la récupération de la météo");
+                if (!response.ok) {
+                        throw new Error("Erreur lors de la récupération de la météo");
+                }
+
+                const data = await response.json();
+
+                console.log(data.current);
+
+
+                const current = data.current;
+
+                nomville.textContent = `${name}, ${contry}`;
+
+                temperature.textContent = `${current.temperature_2m} °C`;
+
+                precipitation.textContent = `${current.precipitation} mm`;
+
+                vent.textContent = `${current.wind_speed_10m} km/h`;
+
+        } catch (error) {
+
+                console.error("Erreur météo :", error.message);
+
         }
-
-        const data = await response.json();
-
-        console.log(data.current);
-
-    } catch (error) {
-
-        console.error("Erreur météo :", error.message);
-
-    }
 }
-
-recupirationdeville();
