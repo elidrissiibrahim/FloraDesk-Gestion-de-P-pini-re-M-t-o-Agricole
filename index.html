@@ -14,11 +14,20 @@
             <img class="h-[40px] w-[40px]" src="assets/icones/plante.png" alt="">
             <p class="text-[#F6F7F2] font-extrabold">FloraDesk</p>
         </div>
-        <div class="flex items-center justify-between gap-3 w-full sm:w-auto">
-            <button id="ajouter" class="rounded-lg h-[40px] w-[150px] bg-white hover:bg-[#FEFCE8]">+ Ajouter</button>
-            <button id="more" class="rounded-lg">
-                <img src="assets/icones/icons8-dashboard-48.png" alt="">
-            </button>
+       <div class="flex items-center justify-center gap-3 w-full sm:w-auto">
+
+        <button class="rounded-lg p-1 hover:bg-[#14532D]">
+            <img class="h-9 w-9" src="assets/icones/meteo.png" alt="Météo">
+        </button>
+
+        <button id="more" class="rounded-lg p-1 hover:bg-[#14532D]">
+            <img class="h-9 w-9" src="assets/icones/icons8-dashboard-48.png" alt="Dashboard">
+        </button>
+
+        <button id="ajouter"
+            class="rounded-lg h-10 px-5 bg-white hover:bg-[#FEFCE8] text-[#166534] font-semibold whitespace-nowrap">
+            + Ajouter
+        </button>
         </div>
     </header>
 
@@ -47,6 +56,24 @@
                 </div>
             </div>
         </section>
+        <section id="meteo-section" class="w-full bg-green-50 p-6 md:p-8 rounded-2xl shadow-sm">
+
+    <div class="mb-6">
+        <h2 class="text-2xl font-bold text-green-800">
+            Météo des plantes
+        </h2>
+    </div>
+
+    <div class="flex flex-col sm:flex-row gap-3 w-full">
+
+        <input type="text" id="ville" placeholder="Entrez une ville (ex: Casablanca)" class="flex-1 w-full px-4 py-3 rounded-lg border border-green-200 outline-none focus:ring-2 focus:ring-green-500">
+
+        <button type="button" id="chercherMeteo" class="bg-green-700 hover:bg-green-800 text-white font-semibold px-6 py-3 rounded-lg">Rechercher
+        </button>
+
+    </div>
+
+</section>
         <section
             class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 items-center p-4 rounded-2xl bg-white mx-3 md:mx-10 mt-3 border border-gray-300">
             <div class="flex items-center justify-center gap-2">
@@ -176,7 +203,7 @@
 
                 <div>
                     <label for="exposition" class="font-bold">Exposition :</label>
-                    <input id="i" name="exposition" type="text" required placeholder="Ex : Mi-ombre"
+                    <input id="exposition" name="exposition" type="text" required placeholder="Ex : Mi-ombre"
                         class="w-full h-[40px] border-2 border-gray-300 rounded-lg px-3">
                 </div>
 
@@ -249,6 +276,9 @@
             <p>la plante est Modifier</p>
         </dialog>
     </main>
+    <footer class="flex flex-col sm:flex-row justify-center items-center gap-3 px-4 py-2 bg-[#166534]">
+        <p class="text-white text-xs">  © 2026 Ibrahim El Idrissi. Designed & Developed by me.</p>
+    </footer>
     <script src="script.js"></script>
 </body>
 

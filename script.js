@@ -312,7 +312,7 @@ function filter(){
 btnReinit.addEventListener("click", ()=>{
         chercherByName.value = "";
         trie.value = "tous";
-        trieparcategory.value = "";
+        trieparcategory.value = "tous";
         afficher(plantes);
 });
 
@@ -337,7 +337,81 @@ function colectCategorie(){
                 option.value = element;
                 option.textContent = element;
 
-                trieparcategory.append(option)
+                trieparcategory.append(option) 
+        });
+};
+
+
+// la partie de meteo ;
+
+const ville = document.getElementById("ville");
+const chercherMeteo = document.getElementById("chercherMeteo");
+        chercherMeteo.addEventListener("input", ()=>{
                 
         });
+
+let name = "";
+let latitude = 0;
+let longitude = 0;
+let contry = "";
+
+async function recupirationdeville() {
+
+    try {
+
+        const url = `https://geocoding-api.open-meteo.com/v1/search?name=${ville.value}&count=1&language=en&format=json`;
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("Erreur lors de la récupération de la ville");
+        }
+
+        const data = await response.json();
+
+        if (!data.results || data.results.length === 0) {
+            throw new Error("Ville introuvable !");
+        }
+
+        const element = data.results[0];
+
+        latitude = element.latitude;
+        longitude = element.longitude;
+        name = element.name;
+        contry = element.country;
+
+        console.log(name, latitude, longitude , contry);
+
+        await recupirationMeteo();
+
+    } catch (error) {
+
+        console.error("Erreur :", error.message);
+
+    }
 }
+
+async function recupirationMeteo() {
+
+    try {
+
+        const url2 = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,precipitation,wind_speed_10m`;
+
+        const response = await fetch(url2);
+
+        if (!response.ok) {
+            throw new Error("Erreur lors de la récupération de la météo");
+        }
+
+        const data = await response.json();
+
+        console.log(data.current);
+
+    } catch (error) {
+
+        console.error("Erreur météo :", error.message);
+
+    }
+}
+
+recupirationdeville();
