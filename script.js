@@ -24,6 +24,15 @@ const trieparcategory = document.getElementById("trieparcategory");
 
 const trie = document.getElementById("trie");
 const btnReinit = document.getElementById("btnReinit");
+const meteosection = document.getElementById("meteo-section");
+const metoebtn = document.getElementById("metoebtn");
+meteosection.hidden = true;
+        metoebtn.addEventListener("click", ()=>{
+                if (meteosection.hidden === true)
+                meteosection.hidden = false;
+                 else
+                meteosection.hidden = true;
+        });
 
 information.hidden = true;
 
@@ -309,7 +318,24 @@ function filter() {
                         resultat.sort((a, b) => b.quantity - a.quantity)
                         break;
         }
-        afficher(resultat)
+        if (resultat.length === 0) {
+
+        carts.textContent = "";
+        const emptyState = document.createElement("div");
+        emptyState.classList.add("col-span-full","flex","flex-col","justify-center","items-center","w-full","min-h-[300px]","text-center");
+
+        const titre = document.createElement("h2");
+        titre.textContent = "Aucun resultat";
+        titre.classList.add("text-xl", "font-bold", "text-gray-600");
+
+        emptyState.append(titre);
+        carts.append(emptyState);
+
+        carts.classList.add("flex", "justify-center", "items-center");
+
+} else {
+    afficher(resultat);
+}
 }
 btnReinit.addEventListener("click", () => {
         chercherByName.value = "";
