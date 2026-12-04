@@ -418,8 +418,6 @@ async function recupirationdeville() {
                 name = element.name;
                 contry = element.country;
 
-                console.log(name, latitude, longitude, contry);
-
                 await recupirationMeteo();
 
         } catch (error) {
@@ -437,8 +435,8 @@ async function recupirationMeteo() {
 
                 const response = await fetch(url2);
 
-                if (!response.ok) {
-                        throw new Error("Erreur lors de la récupération de la météo");
+                if (response.ok) {
+                        err(response);
                 }
 
                 const data = await response.json();
@@ -456,9 +454,14 @@ async function recupirationMeteo() {
 
                 vent.textContent = `${current.wind_speed_10m} km/h`;
 
+
+
         } catch (error) {
 
                 console.error("Erreur météo :", error.message);
 
         }
+}
+function err(response){
+        console.log(response.status)
 }
